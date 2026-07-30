@@ -1,0 +1,68 @@
+import { createTableHook, tableFeatures } from '@tanstack/react-table';
+import type { Person } from './App';
+
+
+export function TextCell() {
+  const cell = useCellContext<string>();
+  return <span>text: {cell.getValue()}</span>
+}
+
+export function NumberCell() {
+  const cell = useCellContext<number>();
+  return <span>number: {cell.getValue()}</span>
+}
+
+const features = tableFeatures({})
+
+const { useAppTable, useCellContext, createAppColumnHelper } = createTableHook({
+  features,
+  cellComponents: { NumberCell, TextCell }
+})
+
+const personColumnHelper = createAppColumnHelper<Person>()
+
+const columns = personColumnHelper.columns([
+  personColumnHelper.accessor('firstName', {
+    header: 'First name',
+    cell: ({ cell }) => <cell.TextCell />,
+  }),
+
+  personColumnHelper.accessor('lastName', {
+    header: 'Last name',
+    cell: ({ cell }) => <cell.TextCell />,
+  }),
+
+  personColumnHelper.accessor('age', {
+    header: 'Age',
+    cell: ({ cell }) => <cell.NumberCell />,
+  }),
+
+])
+
+export function Table({ data }: { data: Person[] }) {
+  const table = useAppTable({
+    columns,
+    getRowId: (row) => row.id.toString(),
+    data,
+    initialState: { bla: 1 },
+  })
+
+  return <table.AppTable> <table>
+    <thead>
+      {table.getHeaderGroups().map(headerGroup => <tr key={headerGroup.id}>
+        {headerGroup.headers.map((h) => <table.AppHeader header={h} key={h.id}>{header => <th key={h.id}><header.FlexRender /></th>}</table.AppHeader>)}
+      </tr>)}
+    </thead>
+    <tbody>
+      {table.getRowModel().rows.map((row) => (
+        <tr key={row.id}>
+          {row.getAllCells().map((c) => (
+            <table.AppCell cell={c} key={c.id}>
+              {(cell) => <td><cell.FlexRender /></td>}
+            </table.AppCell>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table></table.AppTable>
+}
