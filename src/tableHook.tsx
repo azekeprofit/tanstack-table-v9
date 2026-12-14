@@ -21,8 +21,7 @@ export function Wrap({ children,style}:{ children: ReactNode, style: CSSProperti
 const features = tableFeatures({})
 
 const { useAppTable, useCellContext, createAppColumnHelper } = createTableHook({
-  features,
-  cellComponents: { NumberCell, TextCell }
+  features
 })
 
 const personColumnHelper = createAppColumnHelper<Person>()
@@ -30,17 +29,28 @@ const personColumnHelper = createAppColumnHelper<Person>()
 const columns = personColumnHelper.columns([
   personColumnHelper.accessor('firstName', {
     header: 'First name',
-    cell: ({ cell }) => <cell.TextCell />,
+    cell: ()=><TextCell/>,
   }),
 
   personColumnHelper.accessor('lastName', {
     header: 'Last name',
-    cell: ({ cell }) => <cell.TextCell />,
+    cell: ()=><TextCell/>,
   }),
 
   personColumnHelper.accessor('age', {
     header: 'Age',
-    cell: ({ cell }) => <Wrap style={{ color: 'red' }}><cell.NumberCell /></Wrap>,
+    cell: ()=><Wrap style={{ color: 'red' }}><NumberCell /></Wrap>,
+  }),
+
+  personColumnHelper.accessor('age', {
+    header: 'Age 2',
+    cell: ()=><NumberCell />,
+  }),
+
+
+  personColumnHelper.accessor('age', {
+    header: 'bold age',
+    cell: ()=><Wrap style={{fontWeight:'bolder'}}><TextCell /></Wrap>,
   }),
 
 ])
