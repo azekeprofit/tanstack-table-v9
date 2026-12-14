@@ -1,5 +1,6 @@
 import { createTableHook, tableFeatures } from '@tanstack/react-table';
 import type { Person } from './App';
+import type { CSSProperties, ReactNode } from 'react';
 
 
 export function TextCell() {
@@ -10,6 +11,11 @@ export function TextCell() {
 export function NumberCell() {
   const cell = useCellContext<number>();
   return <span>number: {cell.getValue()}</span>
+}
+
+
+export function Wrap({ children,style}:{ children: ReactNode, style: CSSProperties }) {
+  return <div style={style}>{children}</div>
 }
 
 const features = tableFeatures({})
@@ -34,7 +40,7 @@ const columns = personColumnHelper.columns([
 
   personColumnHelper.accessor('age', {
     header: 'Age',
-    cell: ({ cell }) => <cell.NumberCell />,
+    cell: ({ cell }) => <Wrap style={{ color: 'red' }}><cell.NumberCell /></Wrap>,
   }),
 
 ])
